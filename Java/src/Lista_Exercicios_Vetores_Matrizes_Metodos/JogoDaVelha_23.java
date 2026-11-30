@@ -13,15 +13,14 @@
 * Jogador X venceu!
 */
 package Lista_Exercicios_Vetores_Matrizes_Metodos;
-
 import java.util.Scanner;
-
 public class JogoDaVelha_23 {
     static boolean fimPartida = false;
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
-        char[][] tabuleiro = { { '-', '-', '-' }, { '-', '-', '-' }, { '-', '-', '-' } };
-        String[][] jogador = { { "", "X" }, { "", "O" } };
+        //char[][] tabuleiro = { { '-', '-', '-' }, { '-', '-', '-' }, { '-', '-', '-' } };
+        char[][] tabuleiro = { { 'X', 'O', '-' }, { '-', 'X', 'O' }, { '-', 'X', 'O' } };
+        String[][] jogador = { { "RAFAEL", "X" }, { "CARINA", "O" } };
 
         inputJogador(scan, jogador);
         
@@ -32,55 +31,73 @@ public class JogoDaVelha_23 {
         }
     }
 
+    public static boolean empateJogo(char[][] tabuleiro){
+        byte cont = 0;
+        for (int i = 0; i < tabuleiro.length; i++) {
+            for (int j = 0; j < tabuleiro[0].length; j++) {
+                if(tabuleiro[i][j] == '-'){
+                    cont++;
+                }
+            }
+        }
+
+        if (cont > 0) {
+            return false;
+        }else{
+            System.out.print("   >> O jogo empatou <<\n");
+            return true;
+        }
+    }
+
     public static boolean regrasJogo(char[][] tabuleiro, String[][] jogador, int i){
         String jogadorNome = "";
         char letraJogador = '-';
         if(i == 0){
-            letraJogador = jogador[i][i+1].charAt(0);
-            jogadorNome = String.format("\n>> Jogador %s venceu <<", jogador[i][0]);
+            letraJogador = jogador[0][1].charAt(0);
+            jogadorNome = String.format("\n>> Jogador %s venceu ", jogador[0][0]);
         }else{
-            letraJogador = jogador[i][i].charAt(0);
-            jogadorNome = String.format("\n>> Jogador %s venceu <<", jogador[i][0]);
+            letraJogador = jogador[1][1].charAt(0);
+            jogadorNome = String.format("\n>> Jogador %s venceu ", jogador[1][0]);
         }
         
         // Linha 1 na horizontal
         if(letraJogador == tabuleiro[0][0] & letraJogador == tabuleiro[0][1] && letraJogador == tabuleiro[0][2]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Linha 1 Horizontal <<");
             return true;
 
         // Linha 2 na horizontal
         }else if(letraJogador == tabuleiro[1][0] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[1][2]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Linha 2 Horizontal <<");
             return true;
 
         // Linha 3 na horizontal
         }else if(letraJogador == tabuleiro[2][0] & letraJogador == tabuleiro[2][1] && letraJogador == tabuleiro[2][2]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Linha 3 Horizontal <<");
             return true;
 
         // Coluna 1 na vertical
         }else if(letraJogador == tabuleiro[0][0] & letraJogador == tabuleiro[1][0] && letraJogador == tabuleiro[2][0]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Coluna 1 Vertical <<");
             return true;
 
         // Coluna 2 na vertical
         }else if(letraJogador == tabuleiro[0][1] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[2][1]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Coluna 2 Vertical <<");
             return true;
 
         // Coluna 3 na vertical
         }else if(letraJogador == tabuleiro[0][2] & letraJogador == tabuleiro[1][2] && letraJogador == tabuleiro[2][2]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Coluna 3 Vertical <<");
             return true;
 
         // Diagonal
         }else if(letraJogador == tabuleiro[0][0] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[2][2]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Diagonal <<");
             return true;
         
         // Diagonal invertida
         }else if(letraJogador == tabuleiro[0][2] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[2][0]){
-            System.out.println(jogadorNome);
+            System.out.println(jogadorNome + "- Diagonal Invertida <<");
             return true;
         }else{
             return false;
@@ -113,10 +130,13 @@ public class JogoDaVelha_23 {
                     tabuleiro[linha - 1][coluna - 1] = jogador[i][1].charAt(0); // Escreve no tabuleiro.
                     jogadaValida = false; // Sai do laço While
 
-                    //↓ Renderiza o tabuleiro de novo para o próximo jogador visualizar.
-                    menu();
-                    renderizarTabuleiro(tabuleiro);
-                    System.out.println();
+                    //↓ Renderiza o tabuleiro de novo para o próximo jogador visualizar apenas na primeira passada.
+                    if(i == 0){
+                        menu();
+                        renderizarTabuleiro(tabuleiro);
+                        System.out.println();
+                    }
+                    
                 } else {
                     System.out.printf("\nPosição já está ocupada, tente de novo jogador %s! ", jogador[i][0]);
                     pausa();
@@ -125,7 +145,14 @@ public class JogoDaVelha_23 {
 
             jogadaValida = true; //Volta a validar a jogada para o proximo jogador.
 
-            fimPartida = regrasJogo(tabuleiro, jogador, i); //Muda a variável global para não ocntinuar no while.
+            if(regrasJogo(tabuleiro, jogador, i)){ //Aqui renderiza novamente a Interfaca Gráfica caso o segundo jogador ganhe.
+                menu();
+                renderizarTabuleiro(tabuleiro);
+            }
+
+            fimPartida = regrasJogo(tabuleiro, jogador, i); //Muda a variável global para não ocntinuar no while. 
+            
+            if(!fimPartida) fimPartida = empateJogo(tabuleiro); //Aqui evita de imprimir quem ganhou e que empatou e também imprimi que foi empate caso o jogo não tenha sido ganho por algum jogador.
 
             if(fimPartida){ // Encerra esse for para não continuar para o próximo jogador.
                 break;
