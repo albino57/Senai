@@ -18,9 +18,9 @@ public class JogoDaVelha_23 {
     static boolean fimPartida = false;
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
-        //char[][] tabuleiro = { { '-', '-', '-' }, { '-', '-', '-' }, { '-', '-', '-' } };
-        char[][] tabuleiro = { { 'X', 'O', '-' }, { '-', 'X', 'O' }, { '-', 'X', 'O' } };
-        String[][] jogador = { { "RAFAEL", "X" }, { "CARINA", "O" } };
+        char[][] tabuleiro = { { '-', '-', '-' }, { '-', '-', '-' }, { '-', '-', '-' } };
+        //char[][] tabuleiro = { { 'X', 'O', '-' }, { '-', 'X', 'O' }, { '-', 'X', 'O' } };
+        String[][] jogador = { { "", "X" }, { "-", "O" } };
 
         inputJogador(scan, jogador);
         
