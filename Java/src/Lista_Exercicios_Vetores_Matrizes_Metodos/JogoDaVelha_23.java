@@ -79,7 +79,7 @@ public class JogoDaVelha_23 {
             return true;
         
         // Diagonal invertida
-        }else if(letraJogador == tabuleiro[0][2] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[0][0]){
+        }else if(letraJogador == tabuleiro[0][2] & letraJogador == tabuleiro[1][1] && letraJogador == tabuleiro[2][0]){
             System.out.println(jogadorNome);
             return true;
         }else{
@@ -106,7 +106,7 @@ public class JogoDaVelha_23 {
                 coluna = scan.nextInt();
                 while (coluna < 1 || coluna > 3) {
                     System.out.printf(" Coluna %d inválida. Digite novamente: ", coluna);
-                    linha = scan.nextInt();
+                    coluna = scan.nextInt();
                 }
 
                 if (tabuleiro[linha-1][coluna-1] == '-') {
