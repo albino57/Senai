@@ -1,3 +1,4 @@
+package aula4;
 public class Repeticao2Classe {
     public static void main(String[] args) {
         int cont=0;

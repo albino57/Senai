@@ -1,4 +1,4 @@
-package Classes.Produto_02;
+package Classes.produto_02;
 
 public class Main {
     public static void main(String[] args) {

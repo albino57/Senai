@@ -15,7 +15,7 @@ package Lista_Exercicios_Vetores_Matrizes_Metodos;
 import java.util.Scanner;
 
 public class PesquisaDeValores_1 {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
         int[] vetor = new int[10];
 

@@ -1,14 +1,14 @@
-import javax.swing.JOptionPane;
-
-public class EntradaGraficaClasse {
+package aula4;
+public class inferencia {
     public static void main(String[] args) {
-        String num1 = JOptionPane.showInputDialog("Digite num1");
-        String num2 = JOptionPane.showInputDialog("Digite num1");
-        double nota1 = Double.parseDouble(num1);
-        double nota2 = Double.parseDouble(num2);
-        double media = ((nota1 + nota2) / 2);
-
-        JOptionPane.showMessageDialog(null, media);
+        //inferência de variável
+       var nome = "Rafael";
+       var idade = 20;
+       var achei = true;
+       System.out.println("Nome: " + nome);
+       System.out.println("idade: " + idade);
+       System.out.println("achou? " + achei);
+       System.out.printf("achou?", achei ? "Sim" : "Não");
     }
 }
 

@@ -1,13 +1,21 @@
-public class inferencia {
+package aula4;
+import java.util.Scanner;
+
+public class Exercicio {
     public static void main(String[] args) {
-        //inferência de variável
-       var nome = "Rafael";
-       var idade = 20;
-       var achei = true;
-       System.out.println("Nome: " + nome);
-       System.out.println("idade: " + idade);
-       System.out.println("achou? " + achei);
-       System.out.printf("achou?", achei ? "Sim" : "Não");
+        Scanner scan = new Scanner(System.in);
+        double nota1 = 0, nota2 = 0, media = 0;
+
+        System.out.print("Digite a 1ª nota: ");
+        nota1 = scan.nextDouble();
+        System.out.print("Digite a 2ª nota: ");
+        nota2 = scan.nextDouble();
+
+        media = (nota1 + nota2) / 2;
+
+        System.out.println("A média é: " + media);
+        scan.close();
+
     }
 }
 

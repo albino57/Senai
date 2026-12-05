@@ -1,30 +1,16 @@
-public class SwitchClass {
+package aula4;
+
+import javax.swing.JOptionPane;
+
+public class EntradaGraficaClasse {
     public static void main(String[] args) {
-        int avaliacao = 5;
-        switch (avaliacao) {
-            case 5:
-                System.out.println("Ótimo");
-                break;
+        String num1 = JOptionPane.showInputDialog("Digite num1");
+        String num2 = JOptionPane.showInputDialog("Digite num1");
+        double nota1 = Double.parseDouble(num1);
+        double nota2 = Double.parseDouble(num2);
+        double media = ((nota1 + nota2) / 2);
 
-            case 4:
-                System.out.println("Bom");
-                break;
-        
-            case 3:
-                System.out.println("Regular");
-                break;
-            
-            case 2:
-                System.out.println("Ruim");
-                break;
-
-            case 1:
-                System.out.println("Péssimo");
-                break;
-            default:
-                System.out.println("Default");
-                break;
-        }
+        JOptionPane.showMessageDialog(null, media);
     }
 }
 

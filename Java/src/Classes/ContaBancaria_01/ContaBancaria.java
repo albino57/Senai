@@ -1,4 +1,4 @@
-package Classes.ContaBancaria_01;
+package Classes.contaBancaria_01;
 
 public class ContaBancaria {
     
