@@ -1,4 +1,4 @@
-/*Alunos Aprovados
+/*Exercício 2 — Alunos aprovados
 * Objetivo: aplicar uma condição durante o percurso do vetor.
 * Requisitos: com o vetor do exercício 1, exiba somente os alunos com média maior ou igual a 7.0.
 *

@@ -11,5 +11,9 @@ public class Livros {
 
     public float getPreco() {
         return preco;
-    }    
+    }
+    
+    public String getNome() {
+        return nome;
+    }   
 }

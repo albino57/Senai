@@ -1,4 +1,4 @@
-/*Média de Alunos
+/*Exercício 1 — Médias dos alunos
 * Objetivo: criar um vetor de objetos e percorrê-lo.
 * Requisitos: crie a classe Aluno e um vetor com os quatro alunos de teste. Exiba o nome e a média de cada um.
 *
