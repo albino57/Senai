@@ -1,13 +1,9 @@
 package Lista_Exercicios_Classes.ContasFaixaSaldo_15;
 
 public class ContaBancarias {
-    private String nome;
-    private String conta;
     private double saldo;
     
-    public ContaBancarias(String nome, String conta, double saldo) {
-        this.nome = nome;
-        this.conta = conta;
+    public ContaBancarias(double saldo) {
         this.saldo = saldo;
     }
     

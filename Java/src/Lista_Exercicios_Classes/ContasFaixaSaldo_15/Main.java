@@ -17,10 +17,10 @@ public class Main {
         byte qtd = 4;
         ContaBancarias[] contaBancaria = new ContaBancarias[qtd];
 
-        contaBancaria[0] = new ContaBancarias("Rafael", "0001", 500.00);
-        contaBancaria[1] = new ContaBancarias("Carina", "0002", 1000.00);
-        contaBancaria[2] = new ContaBancarias("Jorge",  "0004", 2000.00);
-        contaBancaria[3] = new ContaBancarias("João",   "0005", 6000.00);
+        contaBancaria[0] = new ContaBancarias(500.00);
+        contaBancaria[1] = new ContaBancarias(1000.00);
+        contaBancaria[2] = new ContaBancarias(2000.00);
+        contaBancaria[3] = new ContaBancarias(6000.00);
 
         imprimirFaixaContas(contaBancaria, 300.00, 1000.00);
         imprimirFaixaContas(contaBancaria, 1000.01, 2000.00);
